@@ -11,8 +11,8 @@ const datosOpciones = [
 ];
 
 export default function DropdownSeccion() {
-  // Estado para almacenar cuál opción seleccionó el usuario
-  const [seleccionado, setSeleccionado] = useState(null);
+  // Guardamos el OBJETO completo seleccionado para manejar bien el ID y mostrar el texto abajo
+  const [opcionSeleccionada, setOpcionSeleccionada] = useState(null);
 
   return (
     <View style={styles.container}>
@@ -22,21 +22,24 @@ export default function DropdownSeccion() {
         style={styles.dropdown}
         placeholderStyle={styles.placeholderStyle}
         selectedTextStyle={styles.selectedTextStyle}
-        inputSearchStyle={styles.inputSearchStyle}
+        // 1. Añadimos estilos específicos para la lista desplegable (Crucial para iOS)
+        containerStyle={styles.dropdownContainer}
+        activeColor="#e8f4f8" 
         data={datosOpciones}
         labelField="label"
         valueField="value"
         placeholder="Selecciona una tecnología..."
-        value={seleccionado}
+        // 2. Pasamos el .value ('1', '2', etc.) para que el componente funcione de forma nativa e ideal
+        value={opcionSeleccionada?.value}
         onChange={item => {
-          setSeleccionado(item.label); // Guardamos el texto seleccionado
+          setOpcionSeleccionada(item); // Guardamos el objeto completo elegido
         }}
       />
 
       {/* Bloque para visualizar el valor seleccionado de forma dinámica */}
       <View style={styles.contenedorResultado}>
         <Text style={styles.textoResultado}>
-          Selección: <Text style={styles.valor}>{seleccionado || 'Ninguna todavía'}</Text>
+          Selección: <Text style={styles.valor}>{opcionSeleccionada ? opcionSeleccionada.label : 'Ninguna todavía'}</Text>
         </Text>
       </View>
     </View>
@@ -53,6 +56,25 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 12,
     backgroundColor: '#fff',
+    // Sombras ligeras para el botón en iOS
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 1,
+  },
+  // 3. Estilos de la lista flotante para asegurar compatibilidad total en iOS y Android
+  dropdownContainer: {
+    borderRadius: 8,
+    backgroundColor: '#fff',
+    borderColor: '#ccc',
+    borderWidth: 1,
+    // Sombras marcadas para que la lista flote correctamente sobre otros componentes en iOS
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.15,
+    shadowRadius: 5,
+    elevation: 4, 
   },
   placeholderStyle: { fontSize: 16, color: '#888' },
   selectedTextStyle: { fontSize: 16, color: '#333' },
